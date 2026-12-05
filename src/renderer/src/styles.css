@@ -1,47 +1,48 @@
 /* ============================================================
    LeetCode Studio · 界面样式
-   设计基准：深色、紧凑、信息密度优先；统一的间距/圆角/按钮层级
+   设计基准：Apple HIG 暗色外观 —— 中性灰表面层级 + 系统蓝/绿/红语义色；
+   更清晰的层级、更大的圆角、更克制的阴影。浮层用液态玻璃。
    ============================================================ */
 
 :root {
-  /* 表面层级 */
-  --bg: #0d1015;
-  --bg-1: #12161d;
-  --bg-2: #171c24;
-  --bg-3: #1e242e;
-  --bg-4: #252c38;
-  --bg-hover: #232a36;
+  /* 表面层级（中性灰，越往上越亮，靠亮度表达层级而非重阴影） */
+  --bg: #141416;
+  --bg-1: #1b1b1f;
+  --bg-2: #202025;
+  --bg-3: #28282e;
+  --bg-4: #303038;
+  --bg-hover: #2a2a30;
   /* 描边 */
-  --border: #232a35;
-  --border-2: #2f3846;
-  --border-3: #3a4553;
-  /* 文本（三级层级：正文 / 次要 / 辅助；辅助色保证在深色底上 ≥ 4.5:1） */
-  --text: #e8ecf3;
-  --text-dim: #98a2b3;
-  --text-faint: #7e8899;
-  /* 主色与语义色
-     accent：交互色，用于链接、选中态、描边（作为文字在深底上 6:1）
-     accent-strong：实心主按钮/激活标签的底色，保证白字 ≥ 4.5:1 */
-  --accent: #5b8cff;
-  --accent-2: #7aa2ff;
-  --accent-strong: #2a63f5;
-  --accent-soft: rgba(91, 140, 255, 0.14);
-  --accent-line: rgba(91, 140, 255, 0.42);
-  --green: #3fb26f;
-  --green-soft: rgba(63, 178, 111, 0.14);
-  --red: #e5605f;
-  --red-soft: rgba(229, 96, 95, 0.14);
-  --amber: #e2b93b;
-  --amber-soft: rgba(226, 185, 59, 0.16);
-  --purple: #a371f7;
+  --border: #2b2b32;
+  --border-2: #3a3a43;
+  --border-3: #47474f;
+  /* 文本（正文 / 次要 / 辅助；辅助色在深底上 ≥ 4.5:1） */
+  --text: #f3f3f6;
+  --text-dim: #a8a8b0;
+  --text-faint: #85858e;
+  /* 主色与语义色（Apple 系统色）
+     accent：交互色，用于链接、选中态、描边（作为文字 5:1）
+     accent-strong：实心主按钮/激活标签底色，白字 4.7:1 */
+  --accent: #0a84ff;
+  --accent-2: #409cff;
+  --accent-strong: #0071e3;
+  --accent-soft: rgba(10, 132, 255, 0.15);
+  --accent-line: rgba(10, 132, 255, 0.45);
+  --green: #30d158;
+  --green-soft: rgba(48, 209, 88, 0.14);
+  --red: #ff453a;
+  --red-soft: rgba(255, 69, 58, 0.14);
+  --amber: #ffd60a;
+  --amber-soft: rgba(255, 214, 10, 0.13);
+  --purple: #bf5af2;
   /* 尺寸 */
-  --radius: 10px;
-  --radius-sm: 8px;
-  --radius-xs: 6px;
+  --radius: 12px;
+  --radius-sm: 10px;
+  --radius-xs: 8px;
   --topbar-h: 52px;
-  --sidebar-w: 264px;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --sidebar-w: 268px;
+  --shadow: 0 22px 60px rgba(0, 0, 0, 0.62);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.34);
   --mono: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
   --sans: -apple-system, 'Segoe UI', 'Microsoft YaHei', Roboto, Helvetica, Arial, sans-serif;
 }
@@ -58,8 +59,8 @@ body {
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #2b3340; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
-::-webkit-scrollbar-thumb:hover { background: #3a4453; background-clip: padding-box; }
+::-webkit-scrollbar-thumb { background: #3a3a43; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #4a4a54; background-clip: padding-box; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-corner { background: transparent; }
 
@@ -465,9 +466,9 @@ body {
 .vname { color: var(--text-dim); flex: none; }
 .vval { color: #9fd0ff; word-break: break-all; white-space: pre-wrap; }
 .debug-output {
-  background: #090b0f; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: #0e0e10; border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 10px 12px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap;
-  color: #b9c2d0; min-height: 72px; max-height: 240px; overflow: auto; line-height: 1.6;
+  color: #b4b4bc; min-height: 72px; max-height: 240px; overflow: auto; line-height: 1.6;
 }
 
 /* ============================ 设置 ============================ */
@@ -599,7 +600,7 @@ input::placeholder { color: var(--text-faint); }
 .md-body .md-code-head { display: flex; align-items: center; justify-content: space-between; padding: 5px 10px; background: var(--bg-3); border-bottom: 1px solid var(--border); font-size: 11px; color: var(--text-faint); font-family: var(--mono); }
 .md-body .md-copy { background: transparent; border: 1px solid var(--border-2); color: var(--text-dim); font-size: 11px; border-radius: 5px; padding: 2px 8px; cursor: pointer; font-family: inherit; }
 .md-body .md-copy:hover { color: var(--text); border-color: var(--accent-line); }
-.md-body .md-code pre { margin: 0; padding: 10px 12px; background: #0b0e13; overflow-x: auto; }
+.md-body .md-code pre { margin: 0; padding: 10px 12px; background: #101013; overflow-x: auto; }
 .md-body .md-code pre code { background: none; border: none; padding: 0; color: #d6dbe5; font-size: 12px; }
 .md-body .md-video { display: inline-block; background: var(--bg-3); border: 1px dashed var(--border-2); padding: 4px 10px; border-radius: var(--radius-xs); }
 .md-body .md-math { font-family: var(--mono); color: #d8c9a8; background: rgba(255, 255, 255, 0.03); padding: 0 3px; border-radius: 3px; }
@@ -626,7 +627,7 @@ input::placeholder { color: var(--text-faint); }
 .sol-item-meta { display: flex; align-items: center; gap: 6px; }
 .sol-item-meta .sol-author { color: var(--text-dim); }
 /* 代码高亮（highlight.js 主题，配合深色背景） */
-.md-code pre.hljs { background: #12161d; color: #d7dce5; }
+.md-code pre.hljs { background: #1b1b1f; color: #d7dce5; }
 .hljs { color: #d7dce5; background: transparent; }
 .hljs-comment, .hljs-quote { color: #6b7684; font-style: italic; }
 .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-doctag, .hljs-type, .hljs-name, .hljs-strong { color: #ff7b72; }
