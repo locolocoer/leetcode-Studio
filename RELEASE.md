@@ -1,14 +1,23 @@
-# LeetCode Studio 1.2.0 发布说明
+# LeetCode Studio 1.2.1 发布说明
 
 本地 LeetCode 刷题桌面应用：多语言编译运行、逐步调试、查看题解、AI 引导、账号登录与一键提交。
 所有编译器与运行时已内置于安装包，**无需另外安装 Python / JDK / GCC**。
 
-- 版本：1.2.0
+- 版本：1.2.1
 - 平台：Windows 10 / 11（x64）
 - 仓库：<https://github.com/locolocoer/leetcode-Studio>
 - 下载：<https://github.com/locolocoer/leetcode-Studio/releases>
 
-## 本版更新（1.2.0）
+## 本版更新（1.2.1）
+
+**界面按 Apple 设计规范（HIG）打磨**
+
+- **修文字对比度**：辅助文字 `#6a7382` → `#7e8899`，在深色底上从 3.98:1 提到 5.3:1（达标 4.5:1）；主按钮与激活语言标签改用更深的强调色，白字对比从 3.16:1 提到 5.0:1。
+- **弹窗改用「液态玻璃」**：半透明 + 背景模糊 + 微光描边；只有浮层用模糊、内容层保持不透明，符合 HIG 对 Liquid Glass 的用法。
+- **尊重「减少动态效果」**：`prefers-reduced-motion` 下关闭所有过渡与动画。
+- **无障碍**：窗口按钮补 `aria-label`；最小的几处 10.5px 字号提到 11px。
+
+### 1.2.0
 
 **安全与隐私全面加固**
 
@@ -134,8 +143,8 @@
 
 | 文件 | 大小 | 说明 |
 | --- | --- | --- |
-| `LeetCode-Studio-1.2.0-setup.exe` | ≈172 MB | 安装版（推荐）：可自选目录、创建快捷方式、支持自动更新 |
-| `LeetCode-Studio-1.2.0-portable.exe` | ≈172 MB | 免安装便携版：双击即用（首次启动需解压内置工具链到临时目录，约 1 分钟） |
+| `LeetCode-Studio-1.2.1-setup.exe` | ≈172 MB | 安装版（推荐）：可自选目录、创建快捷方式、支持自动更新 |
+| `LeetCode-Studio-1.2.1-portable.exe` | ≈172 MB | 免安装便携版：双击即用（首次启动需解压内置工具链到临时目录，约 1 分钟） |
 | `latest.yml` | — | 自动更新元数据（electron-builder 生成，随 Release 发布，含安装包 sha512） |
 
 > 文件名不带空格，确保自动更新的 `latest.yml` 与实际文件名一致。

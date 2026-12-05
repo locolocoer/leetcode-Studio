@@ -17,15 +17,15 @@ export default function WindowControls() {
 
   return (
     <div className="win-controls">
-      <button className="win-btn" title="最小化" onClick={() => window.api.win.minimize()}>
-        <span className="glyph-min" />
+      <button className="win-btn" title="最小化" aria-label="最小化" onClick={() => window.api.win.minimize()}>
+        <span className="glyph-min" aria-hidden="true" />
       </button>
-      <button className="win-btn" title={maximized ? '向下还原' : '最大化'}
+      <button className="win-btn" title={maximized ? '向下还原' : '最大化'} aria-label={maximized ? '向下还原' : '最大化'}
         onClick={() => window.api.win.toggleMaximize().then(setMaximized).catch(() => {})}>
-        <span className={maximized ? 'glyph-restore' : 'glyph-max'} />
+        <span className={maximized ? 'glyph-restore' : 'glyph-max'} aria-hidden="true" />
       </button>
-      <button className="win-btn close" title="关闭" onClick={() => window.api.win.close()}>
-        <span className="glyph-close" />
+      <button className="win-btn close" title="关闭" aria-label="关闭" onClick={() => window.api.win.close()}>
+        <span className="glyph-close" aria-hidden="true" />
       </button>
     </div>
   )
