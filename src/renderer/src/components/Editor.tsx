@@ -23,6 +23,7 @@ interface EditorProps {
   value: string
   language: string
   problem?: Problem | null
+  theme?: 'dark' | 'light'
   onChange: (v: string) => void
   breakpoints?: number[]
   currentLine?: number | null
@@ -54,6 +55,7 @@ export default function Editor({
   value,
   language,
   problem = null,
+  theme = 'dark',
   onChange,
   breakpoints = [],
   currentLine = null,
@@ -97,7 +99,7 @@ export default function Editor({
     const editor = monaco.editor.create(container.current, {
       value,
       language: monacoLangFor(language),
-      theme: 'vs-dark',
+      theme: theme === 'light' ? 'vs' : 'vs-dark',
       glyphMargin: true,
       minimap: { enabled: false },
       fontSize: 14,
@@ -195,6 +197,11 @@ export default function Editor({
   useEffect(() => {
     setCompletionProblem(problem || null)
   }, [problem])
+
+  // 明暗主题切换时，同步 Monaco 的编辑器主题
+  useEffect(() => {
+    monaco.editor.setTheme(theme === 'light' ? 'vs' : 'vs-dark')
+  }, [theme])
 
   // keep external value in sync
   useEffect(() => {

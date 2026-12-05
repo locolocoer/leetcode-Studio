@@ -109,6 +109,11 @@ export default function App() {
 
   useEffect(() => { loadAll() }, [])
 
+  // 主题：把设置里的主题写到 <html data-theme>，CSS 变量据此切换明暗
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme === 'light' ? 'light' : 'dark'
+  }, [settings.theme])
+
   // 拖动分割条调整编辑器高度（限制在合理范围，随窗口高度自适应初始值）
   useEffect(() => {
     const pane = rightPaneRef.current
@@ -611,6 +616,7 @@ export default function App() {
               value={activeCode}
               language={language}
               problem={active}
+              theme={settings.theme}
               onChange={setActiveCode}
               breakpoints={breakpoints}
               currentLine={pausedLine}

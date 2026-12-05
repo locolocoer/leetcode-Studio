@@ -80,7 +80,7 @@ export default function HarnessModal({ problem, language, code, tests, onClose, 
     const ed = monaco.editor.create(hostRef.current, {
       value: driver,
       language: LANG_ID[language] || 'cpp',
-      theme: 'vs-dark',
+      theme: document.documentElement.dataset.theme === 'light' ? 'vs' : 'vs-dark',
       fontSize: 12.5,
       minimap: { enabled: false },
       scrollBeyondLastLine: false,
